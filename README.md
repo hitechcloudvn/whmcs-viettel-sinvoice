@@ -1,31 +1,33 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Viettel SInvoice for WHMCS: WHMCS addon that issues Vietnamese e-invoices through Viettel SInvoice when a bill is paid"></p>
+
 # Viettel SInvoice for WHMCS
 
-> WHMCS addon module for issuing Vietnamese e-invoices (HĐĐT) through Viettel SInvoice.
-> Mô-đun addon WHMCS phát hành hóa đơn điện tử (HĐĐT) qua Viettel SInvoice.
+**English** · [Tiếng Việt](README.vi.md)
 
-[![CI](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice/actions/workflows/ci.yml)
+Companies in Vietnam must issue an electronic invoice for what they sell. This addon sends a paid WHMCS invoice to Viettel SInvoice, stores the transaction UUID and checks again later when Viettel's answer was unclear. Staff can also issue, retry or poll an invoice by hand.
 
-**Repositories / Kho mã nguồn:**
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/whmcs-viettel-sinvoice-en.pptx), [PDF](docs/presentation/whmcs-viettel-sinvoice-en.pdf)
 
-- GitHub: <https://github.com/hitechcloudvn/whmcs-viettel-sinvoice>
-- GitLab: <https://gitlab.com/hitechcloudvn/whmcs-viettel-sinvoice>
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What it does: Automatic issue; By hand; Reconcile; Three sign-in modes; Careful transport; Two languages"></p>
 
----
+## How it works
 
-## English
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Paid → Send → Record → Reconcile"></p>
 
-### Overview
+## Overview
+
+[![CI](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice/actions/workflows/ci.yml) [GitHub](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice) · [GitLab](https://gitlab.com/hitechcloudvn/whmcs-viettel-sinvoice)
 
 This addon integrates WHMCS with Viettel SInvoice (`vinvoice.viettel.vn`) for Vietnamese electronic invoice issuance. It can issue invoices automatically when WHMCS fires `InvoicePaid`, supports manual admin issuance/retry/poll actions, and reconciles ambiguous Viettel responses by persisted `transactionUuid`.
 
-### Requirements
+## Requirements
 
 - WHMCS 8.x/9.x compatible addon environment.
 - PHP with cURL and JSON extensions.
 - Viettel SInvoice API credentials and active invoice template/series.
 - VND invoices only.
 
-### Features
+## Features
 
 - WHMCS addon lifecycle: activate, deactivate, upgrade, and admin output.
 - `InvoicePaid` auto-issue hook.
@@ -36,70 +38,27 @@ This addon integrates WHMCS with Viettel SInvoice (`vinvoice.viettel.vn`) for Vi
 - Strict TLS verification, bounded timeouts, and redacted WHMCS module logs.
 - Bilingual admin UI and messages (English / Vietnamese).
 
-### Installation
+## Installation
 
 Copy this directory to `modules/addons/viettel_sinvoice/`, activate the addon in WHMCS, and configure the settings. See [`docs/INSTALLATION.md`](docs/INSTALLATION.md).
 
-### Configuration
+## Configuration
 
 Configure Viettel credentials, seller information, invoice template/series, VAT defaults, and buyer tax-code rules. See [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md).
 
-### Releases
+## Releases
 
-Release packages are built and published automatically by CI/CD when a `v*` tag is pushed. Do not build locally — download from [GitHub Releases](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice/releases).
+Release packages are built and published automatically by CI/CD when a `v*` tag is pushed. Do not build locally. Download from [GitHub Releases](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice/releases).
 
-### Support
+## Support
 
 - Commercial support: `support@photuesoftware.com`
 - Security reports: `report@photuesoftware.com`
 
-### License
+## License
 
-Commercial proprietary license — copyright © 2026 Pho Tue SoftWare And Technology Solutions Joint Stock Company. See [`LICENSE`](LICENSE), [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md), and [`LEGAL-NOTICE.md`](LEGAL-NOTICE.md).
+Commercial proprietary license, copyright © 2026 Pho Tue SoftWare And Technology Solutions Joint Stock Company. See [`LICENSE`](LICENSE), [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md), and [`LEGAL-NOTICE.md`](LEGAL-NOTICE.md).
 
----
+## Project documents
 
-## Tiếng Việt
-
-### Tổng quan
-
-Addon kết nối WHMCS với Viettel SInvoice (`vinvoice.viettel.vn`) để phát hành hóa đơn điện tử tại Việt Nam. Mô-đun có thể tự phát hành hóa đơn khi WHMCS kích hoạt `InvoicePaid`, hỗ trợ phát hành/đối soát thủ công từ trang quản trị, và đối soát các phản hồi chưa rõ kết quả của Viettel theo `transactionUuid` đã lưu.
-
-### Yêu cầu
-
-- Môi trường addon tương thích WHMCS 8.x/9.x.
-- PHP có extension cURL và JSON.
-- Thông tin xác thực API Viettel SInvoice cùng mẫu số/ký hiệu hóa đơn đang hoạt động.
-- Chỉ hỗ trợ hóa đơn VND.
-
-### Tính năng
-
-- Vòng đời addon WHMCS: kích hoạt, tắt, nâng cấp và giao diện quản trị.
-- Hook tự phát hành khi `InvoicePaid`.
-- Hook `DailyCronJob` đối soát bản ghi đang chờ.
-- Thao tác thủ công: phát hành, phát hành lại, đối soát, đối soát bản ghi đang chờ.
-- Bảng cục bộ `mod_viettel_sinvoice_invoices` theo dõi UUID/trạng thái.
-- Ba chế độ xác thực: API Key, Basic Auth và Token Cookie.
-- Kiểm chứng TLS nghiêm ngặt, timeout giới hạn và log WHMCS đã che redaction.
-- Giao diện và thông báo song ngữ (Anh / Việt).
-
-### Cài đặt
-
-Chép thư mục này vào `modules/addons/viettel_sinvoice/`, kích hoạt addon trong WHMCS và cấu hình cài đặt. Xem [`docs/INSTALLATION.md`](docs/INSTALLATION.md).
-
-### Cấu hình
-
-Cấu hình thông tin xác thực Viettel, thông tin bên bán, mẫu số/ký hiệu hóa đơn, VAT mặc định và quy tắc MST bên mua. Xem [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md).
-
-### Phát hành
-
-Gói phát hành được CI/CD tự động build và đăng khi đẩy tag `v*`. Không build local — tải từ [GitHub Releases](https://github.com/hitechcloudvn/whmcs-viettel-sinvoice/releases).
-
-### Hỗ trợ
-
-- Hỗ trợ thương mại: `support@photuesoftware.com`
-- Báo cáo bảo mật: `report@photuesoftware.com`
-
-### Giấy phép
-
-Giấy phép thương mại độc quyền — bản quyền © 2026 Công ty Cổ phần Giải pháp Công nghệ và Phần mềm Phổ Tuệ. Xem [`LICENSE`](LICENSE), [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md) và [`LEGAL-NOTICE.md`](LEGAL-NOTICE.md).
+[License](LICENSE) · [Commercial licence](COMMERCIAL-LICENSE.md) · [Notices](NOTICE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
